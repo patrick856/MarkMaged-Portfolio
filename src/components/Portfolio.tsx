@@ -26,7 +26,7 @@ interface PortfolioItem {
 const portfolioItems: PortfolioItem[] = [
   {
     id: 1,
-    title: "See No Evil - Artistic Direction",
+    title: "See No Evil - Driplt.eg",
     category: "studio shots",
     image: portfolio1,
     description: "Bold artistic statement merging sculpture and streetwear aesthetics",
