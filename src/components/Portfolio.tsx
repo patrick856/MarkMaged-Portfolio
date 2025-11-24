@@ -27,14 +27,14 @@ const portfolioItems: PortfolioItem[] = [
   {
     id: 1,
     title: "See No Evil - Artistic Direction",
-    category: "3D Design",
+    category: "studio shots",
     image: portfolio1,
     description: "Bold artistic statement merging sculpture and streetwear aesthetics",
   },
   {
     id: 2,
     title: "Fashion Editorial Styling",
-    category: "3D Design",
+    category: "studio shots",
     image: portfolio2,
     description: "Contemporary fashion photography with urban edge",
   },
@@ -55,7 +55,7 @@ const portfolioItems: PortfolioItem[] = [
   {
     id: 5,
     title: "Global Vision Hoodie",
-    category: "3D Design",
+    category: "studio shots",
     image: portfolio5,
     description: "Conceptual design featuring world symbolism",
   },
@@ -96,7 +96,7 @@ const portfolioItems: PortfolioItem[] = [
   },
 ];
 
-const categories = ["All", "3D Design", "Product Visualization", "Branding", "AI-Generated", "Logo Animation"];
+const categories = ["All", "studio shots", "Product Visualization", "Branding", "AI-Generated", "Logo Animation"];
 
 const Portfolio = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
