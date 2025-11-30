@@ -17,12 +17,16 @@ import new12 from "@/assets/new-12.png";
 import new14 from "@/assets/new-14.jpeg";
 import new15 from "@/assets/new-15.jpeg";
 import new16 from "@/assets/new-16.png";
+import new17 from "@/assets/new-17.jpeg";
+import new18 from "@/assets/new-18.jpg";
+import new19 from "@/assets/new-19.jpg";
+import new20 from "@/assets/new-20.jpg";
 
 // Featured images (shown at top without titles)
 const featuredImages = [new1, new2, new3, new4];
 
 // Gallery images (shown below)
-const galleryImages = [new5, new6, new7, new8, new9, new10, new11, new12, new14, new15, new16];
+const galleryImages = [new5, new6, new7, new8, new9, new10, new11, new12, new14, new15, new16, new17, new18, new19, new20];
 
 const Portfolio = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
