@@ -34,12 +34,19 @@ import new30 from "@/assets/new-30.png";
 import new31 from "@/assets/new-31.png";
 import new32 from "@/assets/new-32.png";
 import new33 from "@/assets/new-33.png";
+import new34 from "@/assets/new-34.png";
+import new35 from "@/assets/new-35.png";
+import new36 from "@/assets/new-36.png";
+import new37 from "@/assets/new-37.png";
+import new38 from "@/assets/new-38.jpeg";
+import new40 from "@/assets/new-40.png";
+import new41 from "@/assets/new-41.png";
 
 // Featured images (shown at top without titles)
 const featuredImages = [new1, new2, new3, new4];
 
 // Gallery images (shown below)
-const galleryImages = [new5, new6, new7, new8, new9, new10, new11, new12, new14, new15, new16, new17, new18, new19, new20, new21, new22, new23, new24, new25, new26, new27, new28, new29, new30, new31, new32, new33];
+const galleryImages = [new5, new6, new7, new8, new9, new10, new11, new12, new14, new15, new16, new17, new18, new19, new20, new21, new22, new23, new24, new25, new26, new27, new28, new29, new30, new31, new32, new33, new34, new35, new36, new37, new38, new40, new41];
 
 const Portfolio = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
