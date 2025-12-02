@@ -95,6 +95,8 @@ const Portfolio = () => {
                   <img
                     src={image}
                     alt={`Featured work ${index + 1}`}
+                    loading="eager"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   {/* Subtle hover overlay */}
@@ -126,6 +128,8 @@ const Portfolio = () => {
                   <img
                     src={image}
                     alt={`Gallery work ${index + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   {/* Subtle hover overlay */}
@@ -160,7 +164,8 @@ const Portfolio = () => {
                   src={video}
                   controls
                   className="w-full h-full object-cover"
-                  preload="metadata"
+                  preload="auto"
+                  playsInline
                 />
                 {/* Hover glow effect */}
                 <div className="absolute inset-0 border-2 border-gold/0 group-hover:border-gold/50 transition-colors duration-300 rounded-2xl pointer-events-none" />
