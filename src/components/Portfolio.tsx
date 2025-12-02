@@ -47,12 +47,16 @@ import new44 from "@/assets/new-44.png";
 import new45 from "@/assets/new-45.jpg";
 import new46 from "@/assets/new-46.jfif";
 import new47 from "@/assets/new-47.png";
+import new48 from "@/assets/new-48.png";
+import new49 from "@/assets/new-49.png";
+import new50 from "@/assets/new-50.png";
+import new51 from "@/assets/new-51.png";
 
 // Featured images (shown at top without titles)
-const featuredImages = [new1, new2, new3, new4];
+const featuredImages = [new1, new2, new48, new49];
 
-// Gallery images (shown below)
-const galleryImages = [new5, new6, new7, new8, new9, new10, new11, new12, new14, new15, new16, new17, new18, new19, new20, new21, new22, new23, new24, new25, new26, new27, new28, new29, new30, new31, new32, new33, new34, new35, new36, new37, new38, new40, new41, new42, new43, new44, new45, new46, new47];
+// Gallery images (shown below) - with removed featured images and new ones mixed in
+const galleryImages = [new5, new6, new7, new8, new9, new10, new11, new12, new14, new15, new16, new17, new18, new19, new20, new3, new50, new21, new22, new23, new24, new25, new26, new27, new28, new29, new4, new51, new30, new31, new32, new33, new34, new35, new36, new37, new38, new40, new41, new42, new43, new44, new45, new46, new47];
 
 // Video files
 const videos = ["/videos/video-1.mp4", "/videos/video-2.mp4", "/videos/video-3.mp4", "/videos/video-4.mp4", "/videos/video-5.mp4", "/videos/video-6.mp4", "/videos/video-7.mp4"];
