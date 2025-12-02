@@ -4,17 +4,25 @@ import { ArrowDown } from "lucide-react";
 
 const Hero = () => {
   const heroRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       if (heroRef.current) {
         const scrollY = window.scrollY;
-        heroRef.current.style.transform = `translateY(${scrollY * 0.5}px)`;
+        heroRef.current.style.transform = `translateY(${scrollY * 0.3}px)`;
       }
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    // Force video to play immediately
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
   }, []);
 
   const scrollToPortfolio = () => {
@@ -28,14 +36,30 @@ const Hero = () => {
         ref={heroRef}
         className="absolute inset-0 w-full h-full transition-transform duration-100"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/50 to-background z-10" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,hsl(0_0%_4%)_100%)] z-10" />
+        {/* Dark overlays for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background z-10" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,hsl(0_0%_4%/0.8)_100%)] z-10" />
         
-        {/* Animated gradient background instead of video for better performance */}
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-card to-background animate-float opacity-50" />
+        {/* Video element */}
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover scale-105"
+        >
+          <source src="/videos/hero-bg.mp4" type="video/mp4" />
+        </video>
+        
+        {/* Animated glow overlay */}
+        <div className="absolute inset-0 z-10 opacity-30 animate-pulse" style={{
+          background: 'radial-gradient(ellipse at 50% 50%, hsl(45 100% 55% / 0.15) 0%, transparent 60%)'
+        }} />
         
         {/* Grid overlay for tech feel */}
-        <div className="absolute inset-0 opacity-20" style={{
+        <div className="absolute inset-0 opacity-10 z-10" style={{
           backgroundImage: `linear-gradient(hsl(45 100% 55% / 0.1) 1px, transparent 1px), linear-gradient(90deg, hsl(45 100% 55% / 0.1) 1px, transparent 1px)`,
           backgroundSize: '50px 50px'
         }} />
@@ -79,9 +103,9 @@ const Hero = () => {
       </div>
 
       {/* Decorative elements */}
-      <div className="absolute top-1/4 left-10 w-2 h-2 bg-gold rounded-full animate-glow-pulse" />
-      <div className="absolute top-1/3 right-20 w-1 h-1 bg-gold-light rounded-full animate-glow-pulse delay-300" />
-      <div className="absolute bottom-1/4 left-1/4 w-1.5 h-1.5 bg-gold rounded-full animate-glow-pulse delay-700" />
+      <div className="absolute top-1/4 left-10 w-2 h-2 bg-gold rounded-full animate-glow-pulse z-20" />
+      <div className="absolute top-1/3 right-20 w-1 h-1 bg-gold-light rounded-full animate-glow-pulse delay-300 z-20" />
+      <div className="absolute bottom-1/4 left-1/4 w-1.5 h-1.5 bg-gold rounded-full animate-glow-pulse delay-700 z-20" />
     </section>
   );
 };
