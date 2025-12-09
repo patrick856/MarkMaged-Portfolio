@@ -61,11 +61,17 @@ import desertBlack2 from "@/assets/desert-black2.png";
 import desertRed1 from "@/assets/desert-red1.png";
 import desertRed2 from "@/assets/desert-red2.png";
 
+// Import front view images
+import frontViewBlack2 from "@/assets/front-view-black-2.png";
+import frontViewNoFaceBlack from "@/assets/front-view-no-face-black.png";
+import frontViewNoFaceRed from "@/assets/front-view-no-face-red.png";
+import frontViewRed2 from "@/assets/front-view-red-2.png";
+
 // Featured images (shown at top without titles) - ad1 and desertRed3 first
 const featuredImages = [ad1, desertRed3, new1, new2];
 
-// Gallery images (shown below) - with desert images in the middle
-const galleryImages = [new5, new6, new7, new8, new9, new10, new11, new12, new14, new15, ad4, desertBlack1, desertBlack2, desertRed1, desertRed2, new16, new17, new18, new19, new20, new3, new50, new21, new22, new23, new24, new25, new26, new27, new28, new29, new4, new51, new30, new31, new32, new33, new34, new35, new36, new37, new38, new40, new41, new42, new43, new44, new45, new46, new47, new48, new49];
+// Gallery images (shown below) - with new images at positions 8-9 and rest in the middle
+const galleryImages = [new5, new6, new7, frontViewBlack2, frontViewNoFaceBlack, new8, new9, new10, new11, new12, new14, new15, ad4, desertBlack1, desertBlack2, desertRed1, desertRed2, frontViewNoFaceRed, frontViewRed2, new16, new17, new18, new19, new20, new3, new50, new21, new22, new23, new24, new25, new26, new27, new28, new29, new4, new51, new30, new31, new32, new33, new34, new35, new36, new37, new38, new40, new41, new42, new43, new44, new45, new46, new47, new48, new49];
 
 // Video files
 const videos = ["/videos/video-1.mp4", "/videos/video-2.mp4", "/videos/video-3.mp4", "/videos/video-4.mp4", "/videos/video-5.mp4", "/videos/video-6.mp4", "/videos/video-7.mp4"];
