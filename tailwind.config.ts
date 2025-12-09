@@ -115,6 +115,14 @@ export default {
             transform: "translateY(-20px)",
           },
         },
+        "float-slow": {
+          "0%, 100%": {
+            transform: "translateY(0px) rotate(-2deg)",
+          },
+          "50%": {
+            transform: "translateY(-8px) rotate(2deg)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -124,6 +132,7 @@ export default {
         "scale-in": "scale-in 0.4s ease-out",
         "glow-pulse": "glow-pulse 2s ease-in-out infinite",
         "float": "float 6s ease-in-out infinite",
+        "float-slow": "float-slow 4s ease-in-out infinite",
       },
     },
   },
