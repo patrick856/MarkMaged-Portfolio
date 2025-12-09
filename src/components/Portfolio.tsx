@@ -66,12 +66,14 @@ import frontViewBlack2 from "@/assets/front-view-black-2.png";
 import frontViewNoFaceBlack from "@/assets/front-view-no-face-black.png";
 import frontViewNoFaceRed from "@/assets/front-view-no-face-red.png";
 import frontViewRed2 from "@/assets/front-view-red-2.png";
+import zipUpBlack from "@/assets/zip-up-black.png";
+import frontViewRed from "@/assets/front-view-red.png";
 
 // Featured images (shown at top without titles) - ad1 and desertRed3 first
 const featuredImages = [ad1, desertRed3, new1, new2];
 
 // Gallery images (shown below) - with new images at positions 8-9 and rest in the middle
-const galleryImages = [new5, new6, new7, frontViewBlack2, frontViewNoFaceBlack, new8, new9, new10, new11, new12, new14, new15, ad4, desertBlack1, desertBlack2, desertRed1, desertRed2, frontViewNoFaceRed, frontViewRed2, new16, new17, new18, new19, new20, new3, new50, new21, new22, new23, new24, new25, new26, new27, new28, new29, new4, new51, new30, new31, new32, new33, new34, new35, new36, new37, new38, new40, new41, new42, new43, new44, new45, new46, new47, new48, new49];
+const galleryImages = [new5, new6, new7, frontViewBlack2, frontViewNoFaceBlack, new8, new9, new10, zipUpBlack, frontViewRed, new11, new12, new14, new15, ad4, desertBlack1, desertBlack2, desertRed1, desertRed2, frontViewNoFaceRed, frontViewRed2, new16, new17, new18, new19, new20, new3, new50, new21, new22, new23, new24, new25, new26, new27, new28, new29, new4, new51, new30, new31, new32, new33, new34, new35, new36, new37, new38, new40, new41, new42, new43, new44, new45, new46, new47, new48, new49];
 
 // Video files
 const videos = ["/videos/video-1.mp4", "/videos/video-2.mp4", "/videos/video-3.mp4", "/videos/video-4.mp4", "/videos/video-5.mp4", "/videos/video-6.mp4", "/videos/video-7.mp4"];
@@ -112,7 +114,7 @@ const Portfolio = () => {
                     alt={`Featured work ${index + 1}`}
                     loading="eager"
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-contain bg-muted/20 transition-transform duration-700 group-hover:scale-110"
                   />
                   {/* Subtle hover overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -145,7 +147,7 @@ const Portfolio = () => {
                     alt={`Gallery work ${index + 1}`}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-contain bg-muted/20 transition-transform duration-700 group-hover:scale-110"
                   />
                   {/* Subtle hover overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
