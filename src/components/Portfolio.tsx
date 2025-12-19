@@ -12,6 +12,13 @@ import new58 from "@/assets/new-58.png";
 import new59 from "@/assets/new-59.png";
 import new60 from "@/assets/new-60.png";
 import new61 from "@/assets/new-61.png";
+import new62 from "@/assets/new-62.png";
+import new63 from "@/assets/new-63.png";
+import new64 from "@/assets/new-64.jpg";
+import new65 from "@/assets/new-65.jpg";
+import new66 from "@/assets/new-66.png";
+import new67 from "@/assets/new-67.jpg";
+import new68 from "@/assets/new-68.jpg";
 
 // Import gallery images
 import frontFace from "@/assets/front-face.jpg";
@@ -35,13 +42,15 @@ import coastal1 from "@/assets/coastal-1.jpg";
 import coastal2 from "@/assets/coastal-2.jpg";
 import coastal3 from "@/assets/coastal-3.jpg";
 
-// All gallery images - new ones at the end
+// All gallery images - new62 first, rest at end
 const allImages = [
+  new62,
   frontFace, desertRed3, desertRed2, desertBlack2,
   frontViewNoFaceBlack, frontViewNoFaceRed, frontViewRed4, frontViewBlack4,
   gallery1, gallery2, gallery3, gallery4, gallery5,
   coastal1, coastal2, coastal3,
-  new52, new53, new54, new55, new56, new57, new58, new59, new60, new61
+  new52, new53, new54, new55, new56, new57, new58, new59, new60, new61,
+  new63, new64, new65, new66, new67, new68
 ];
 
 // Video files
