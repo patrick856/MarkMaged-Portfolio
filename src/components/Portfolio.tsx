@@ -1,7 +1,19 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
-// Import new gallery images - first 8 (new uploads)
+// New uploaded images
+import new52 from "@/assets/new-52.png";
+import new53 from "@/assets/new-53.png";
+import new54 from "@/assets/new-54.png";
+import new55 from "@/assets/new-55.png";
+import new56 from "@/assets/new-56.png";
+import new57 from "@/assets/new-57.png";
+import new58 from "@/assets/new-58.png";
+import new59 from "@/assets/new-59.png";
+import new60 from "@/assets/new-60.png";
+import new61 from "@/assets/new-61.png";
+
+// Import gallery images
 import frontFace from "@/assets/front-face.jpg";
 import desertRed3 from "@/assets/desert-red3.png";
 import desertRed2 from "@/assets/desert-red2.png";
@@ -18,13 +30,14 @@ import gallery3 from "@/assets/gallery-3.jpg";
 import gallery4 from "@/assets/gallery-4.jpg";
 import gallery5 from "@/assets/gallery-5.jpg";
 
-// New coastal images
+// Coastal images
 import coastal1 from "@/assets/coastal-1.jpg";
 import coastal2 from "@/assets/coastal-2.jpg";
 import coastal3 from "@/assets/coastal-3.jpg";
 
 // All gallery images - new ones first
 const allImages = [
+  new52, new53, new54, new55, new56, new57, new58, new59, new60, new61,
   frontFace, desertRed3, desertRed2, desertBlack2,
   frontViewNoFaceBlack, frontViewNoFaceRed, frontViewRed4, frontViewBlack4,
   gallery1, gallery2, gallery3, gallery4, gallery5,
