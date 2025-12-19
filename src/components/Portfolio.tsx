@@ -18,11 +18,17 @@ import gallery3 from "@/assets/gallery-3.jpg";
 import gallery4 from "@/assets/gallery-4.jpg";
 import gallery5 from "@/assets/gallery-5.jpg";
 
+// New coastal images
+import coastal1 from "@/assets/coastal-1.jpg";
+import coastal2 from "@/assets/coastal-2.jpg";
+import coastal3 from "@/assets/coastal-3.jpg";
+
 // All gallery images - new ones first
 const allImages = [
   frontFace, desertRed3, desertRed2, desertBlack2,
   frontViewNoFaceBlack, frontViewNoFaceRed, frontViewRed4, frontViewBlack4,
-  gallery1, gallery2, gallery3, gallery4, gallery5
+  gallery1, gallery2, gallery3, gallery4, gallery5,
+  coastal1, coastal2, coastal3
 ];
 
 // Video files
