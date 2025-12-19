@@ -19,6 +19,11 @@ import new65 from "@/assets/new-65.jpg";
 import new66 from "@/assets/new-66.png";
 import new67 from "@/assets/new-67.jpg";
 import new68 from "@/assets/new-68.jpg";
+import new69 from "@/assets/new-69.jpg";
+import new70 from "@/assets/new-70.jpg";
+import new71 from "@/assets/new-71.jpg";
+import new72 from "@/assets/new-72.jpg";
+import new73 from "@/assets/new-73.jpg";
 
 // Import gallery images
 import frontFace from "@/assets/front-face.jpg";
@@ -50,7 +55,7 @@ const allImages = [
   gallery1, gallery2, gallery3, gallery4, gallery5,
   coastal1, coastal2, coastal3,
   new52, new53, new54, new55, new56, new57, new58, new59, new60, new61,
-  new63, new64, new65, new66, new67, new68
+  new63, new64, new65, new66, new67, new68, new69, new70, new71, new72, new73
 ];
 
 // Video files
