@@ -35,13 +35,13 @@ import coastal1 from "@/assets/coastal-1.jpg";
 import coastal2 from "@/assets/coastal-2.jpg";
 import coastal3 from "@/assets/coastal-3.jpg";
 
-// All gallery images - new ones first
+// All gallery images - new ones at the end
 const allImages = [
-  new52, new53, new54, new55, new56, new57, new58, new59, new60, new61,
   frontFace, desertRed3, desertRed2, desertBlack2,
   frontViewNoFaceBlack, frontViewNoFaceRed, frontViewRed4, frontViewBlack4,
   gallery1, gallery2, gallery3, gallery4, gallery5,
-  coastal1, coastal2, coastal3
+  coastal1, coastal2, coastal3,
+  new52, new53, new54, new55, new56, new57, new58, new59, new60, new61
 ];
 
 // Video files
