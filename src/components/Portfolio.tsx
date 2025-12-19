@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
 // New uploaded images
 import new52 from "@/assets/new-52.png";
@@ -89,36 +88,25 @@ const Portfolio = () => {
           </p>
         </div>
 
-        {/* Gallery Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {allImages.map((image, index) => (
-            <Dialog key={index}>
-              <DialogTrigger asChild>
-                <div
-                  className="group relative aspect-[3/4] overflow-hidden rounded-2xl cursor-pointer cinematic-border hover-lift"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <img
-                    src={image}
-                    alt={`Gallery work ${index + 1}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  {/* Subtle hover overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  {/* Hover glow effect */}
-                  <div className="absolute inset-0 border-2 border-gold/0 group-hover:border-gold/50 transition-colors duration-300 rounded-2xl pointer-events-none" />
-                </div>
-              </DialogTrigger>
-              <DialogContent className="max-w-4xl p-0 border-gold/30 bg-card/95 backdrop-blur-xl">
-                <img
-                  src={image}
-                  alt={`Gallery work ${index + 1}`}
-                  className="w-full h-auto rounded-lg"
-                />
-              </DialogContent>
-            </Dialog>
+            <div
+              key={index}
+              className="group relative aspect-[3/4] overflow-hidden rounded-2xl cinematic-border hover-lift"
+              style={{ animationDelay: `${index * 100}ms` }}
+            >
+              <img
+                src={image}
+                alt={`Gallery work ${index + 1}`}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              {/* Subtle hover overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {/* Hover glow effect */}
+              <div className="absolute inset-0 border-2 border-gold/0 group-hover:border-gold/50 transition-colors duration-300 rounded-2xl pointer-events-none" />
+            </div>
           ))}
         </div>
 
