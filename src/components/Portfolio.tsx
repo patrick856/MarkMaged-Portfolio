@@ -1,15 +1,29 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
-// Import new gallery images
+// Import new gallery images - first 8 (new uploads)
+import frontFace from "@/assets/front-face.jpg";
+import desertRed3 from "@/assets/desert-red3.png";
+import desertRed2 from "@/assets/desert-red2.png";
+import desertBlack2 from "@/assets/desert-black2.png";
+import frontViewNoFaceBlack from "@/assets/front-view-no-face-black.png";
+import frontViewNoFaceRed from "@/assets/front-view-no-face-red.jpg";
+import frontViewRed4 from "@/assets/front-view-red-4.png";
+import frontViewBlack4 from "@/assets/front-view-black-4.png";
+
+// Previous gallery images
 import gallery1 from "@/assets/gallery-1.png";
 import gallery2 from "@/assets/gallery-2.png";
 import gallery3 from "@/assets/gallery-3.jpg";
 import gallery4 from "@/assets/gallery-4.jpg";
 import gallery5 from "@/assets/gallery-5.jpg";
 
-// All gallery images
-const allImages = [gallery1, gallery2, gallery3, gallery4, gallery5];
+// All gallery images - new ones first
+const allImages = [
+  frontFace, desertRed3, desertRed2, desertBlack2,
+  frontViewNoFaceBlack, frontViewNoFaceRed, frontViewRed4, frontViewBlack4,
+  gallery1, gallery2, gallery3, gallery4, gallery5
+];
 
 // Video files
 const videos = ["/videos/video-1.mp4", "/videos/video-2.mp4", "/videos/video-3.mp4", "/videos/video-4.mp4", "/videos/video-5.mp4", "/videos/video-6.mp4", "/videos/video-7.mp4"];
