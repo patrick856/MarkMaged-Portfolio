@@ -124,7 +124,7 @@ const Portfolio = () => {
             {videos.map((video, index) => (
               <div
                 key={index}
-                className="group relative aspect-video overflow-hidden rounded-2xl cinematic-border hover-lift"
+                className="group relative aspect-[9/16] overflow-hidden rounded-2xl cinematic-border hover-lift"
               >
                 <video
                   src={video}
