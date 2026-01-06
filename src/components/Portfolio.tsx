@@ -45,6 +45,8 @@ import postStudio1 from "@/assets/post-studio-1.png";
 import postStudio2 from "@/assets/post-studio-2.jpg";
 import postStudio3 from "@/assets/post-studio-3.jpg";
 import postStudio4 from "@/assets/post-studio-4.jpg";
+import studioWhite from "@/assets/studio-white.jpg";
+import studioBlack from "@/assets/studio-black.jpg";
 
 // Import gallery images
 import frontFace from "@/assets/front-face.jpg";
@@ -68,10 +70,11 @@ import coastal1 from "@/assets/coastal-1.jpg";
 import coastal2 from "@/assets/coastal-2.jpg";
 import coastal3 from "@/assets/coastal-3.jpg";
 
-// All gallery images - newest 12 first
+// All gallery images - newest first
 const allImages = [
-  render27, render28, render36, render39, render40, render41,
-  postGroup, instaGrid, postStudio1, postStudio2, postStudio3, postStudio4,
+  render27, render28, render36, render39, render40, render41, postGroup,
+  studioWhite, studioBlack,
+  instaGrid, postStudio1, postStudio2, postStudio3, postStudio4,
   new62,
   frontFace, desertRed3, desertRed2, desertBlack2,
   frontViewNoFaceBlack, frontViewNoFaceRed, frontViewRed4, frontViewBlack4,
