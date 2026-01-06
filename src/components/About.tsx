@@ -60,7 +60,7 @@ const About = () => {
                 <div className="text-sm text-muted-foreground">​</div>
               </div>
               <div className="text-center space-y-2">
-                <div className="text-4xl font-bold text-gradient">10+</div>
+                <div className="text-4xl font-bold text-gradient">25+</div>
                 <div className="text-sm text-muted-foreground">Clients</div>
               </div>
             </div>
