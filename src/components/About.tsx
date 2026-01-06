@@ -52,7 +52,7 @@ const About = () => {
             {/* Stats */}
             <div className="grid grid-cols-3 gap-6 pt-8">
               <div className="text-center space-y-2">
-                <div className="text-4xl font-bold text-gradient">20+</div>
+                <div className="text-4xl font-bold text-gradient">100+</div>
                 <div className="text-sm text-muted-foreground">Projects</div>
               </div>
               <div className="text-center space-y-2">
