@@ -63,8 +63,13 @@ const allImages = [
   new63, new64, new65, new66, new67, new68, new69, new70, new71, new72, new73, new74, new75, new76, new77, new78, new79
 ];
 
-// Video files
-const videos = ["/videos/video-1.mp4", "/videos/video-2.mp4", "/videos/video-3.mp4", "/videos/video-4.mp4", "/videos/video-5.mp4", "/videos/video-6.mp4", "/videos/video-7.mp4"];
+// Video files from Cloud storage
+const videos = [
+  "https://ykfvojoicemjlfujftmi.supabase.co/storage/v1/object/public/videos//nirv 1 .mp4",
+  "https://ykfvojoicemjlfujftmi.supabase.co/storage/v1/object/public/videos//NIRV V2.mp4",
+  "https://ykfvojoicemjlfujftmi.supabase.co/storage/v1/object/public/videos//portfoli 2.mp4",
+  "https://ykfvojoicemjlfujftmi.supabase.co/storage/v1/object/public/videos//portfoli m.mp4"
+];
 
 const Portfolio = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
