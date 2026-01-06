@@ -33,7 +33,6 @@ import new79 from "@/assets/new-79.jpeg";
 // Render images
 import render27 from "@/assets/render-27.png";
 import render28 from "@/assets/render-28.png";
-import render36 from "@/assets/render-36.png";
 import render39 from "@/assets/render-39.png";
 import render40 from "@/assets/render-40.png";
 import render41 from "@/assets/render-41.png";
@@ -72,7 +71,7 @@ import coastal3 from "@/assets/coastal-3.jpg";
 
 // All gallery images - newest first
 const allImages = [
-  render27, render28, render36, render39, render40, render41, postGroup,
+  render27, render28, render39, render40, render41, postGroup,
   studioWhite, studioBlack,
   instaGrid, postStudio1, postStudio2, postStudio3, postStudio4,
   new62,
