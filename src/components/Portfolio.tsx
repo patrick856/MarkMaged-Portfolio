@@ -38,6 +38,14 @@ import render39 from "@/assets/render-39.png";
 import render40 from "@/assets/render-40.png";
 import render41 from "@/assets/render-41.png";
 
+// Studio & post images
+import postGroup from "@/assets/post-group.jpg";
+import instaGrid from "@/assets/insta-grid.png";
+import postStudio1 from "@/assets/post-studio-1.png";
+import postStudio2 from "@/assets/post-studio-2.jpg";
+import postStudio3 from "@/assets/post-studio-3.jpg";
+import postStudio4 from "@/assets/post-studio-4.jpg";
+
 // Import gallery images
 import frontFace from "@/assets/front-face.jpg";
 import desertRed3 from "@/assets/desert-red3.png";
@@ -69,7 +77,8 @@ const allImages = [
   coastal1, coastal2, coastal3,
   new52, new53, new54, new55, new56, new57, new58, new59, new60, new61,
   new63, new64, new65, new66, new67, new68, new69, new70, new71, new72, new73, new74, new75, new76, new77, new78, new79,
-  render27, render28, render36, render39, render40, render41
+  render27, render28, render36, render39, render40, render41,
+  postGroup, instaGrid, postStudio1, postStudio2, postStudio3, postStudio4
 ];
 
 // Video files from Cloud storage
