@@ -251,7 +251,12 @@ const Contact = () => {
                 Let's discuss how we can bring your creative vision to life with
                 cutting-edge multimedia production.
               </p>
-              <Button variant="outline" className="border-gold text-gold hover:bg-gold hover:text-background transition-all duration-300">
+              <Button 
+                variant="outline" 
+                className="border-gold text-gold hover:bg-gold hover:text-background transition-all duration-300"
+                onClick={() => window.open("https://wa.me/201025698625", "_blank")}
+              >
+                <Phone className="mr-2 h-4 w-4" />
                 Schedule a Call
               </Button>
             </Card>
