@@ -3,23 +3,83 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
-import { Mail, Phone, Send, Instagram, Linkedin, Twitter, Facebook } from "lucide-react";
+import { Mail, Phone, Send, Instagram, Linkedin, Twitter, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
+
+// Validation schema
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
+  email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
+  message: z.string().trim().min(1, "Message is required").max(2000, "Message must be less than 2000 characters"),
+});
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: ""
   });
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Message sent! I'll get back to you soon.");
-    setFormData({
-      name: "",
-      email: "",
-      message: ""
-    });
+    
+    // Validate form data
+    const validation = contactSchema.safeParse(formData);
+    if (!validation.success) {
+      const firstError = validation.error.errors[0];
+      toast.error(firstError.message);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // Save to database
+      const { error: dbError } = await supabase
+        .from("contact_messages")
+        .insert({
+          name: validation.data.name,
+          email: validation.data.email,
+          message: validation.data.message,
+        });
+
+      if (dbError) {
+        console.error("Database error:", dbError);
+        throw new Error("Failed to save message");
+      }
+
+      // Send email notification
+      const { error: fnError } = await supabase.functions.invoke("send-contact-notification", {
+        body: {
+          name: validation.data.name,
+          email: validation.data.email,
+          message: validation.data.message,
+        },
+      });
+
+      if (fnError) {
+        console.error("Function error:", fnError);
+        // Don't throw here - message is saved, just email failed
+        console.warn("Email notification failed but message was saved");
+      }
+
+      toast.success("Message sent! I'll get back to you soon.");
+      setFormData({
+        name: "",
+        email: "",
+        message: ""
+      });
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
   const socialLinks = [{
     icon: Instagram,
     label: "Instagram",
@@ -33,6 +93,7 @@ const Contact = () => {
     label: "Twitter",
     href: "#"
   }];
+
   return <section id="contact" className="py-24 px-6 relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0">
@@ -59,35 +120,75 @@ const Contact = () => {
                 <label htmlFor="name" className="text-sm font-semibold text-foreground mb-2 block">
                   Name
                 </label>
-                <Input id="name" value={formData.name} onChange={e => setFormData({
-                ...formData,
-                name: e.target.value
-              })} placeholder="Your name" required className="bg-background/50 border-border/50 focus:border-gold transition-colors" />
+                <Input 
+                  id="name" 
+                  value={formData.name} 
+                  onChange={e => setFormData({
+                    ...formData,
+                    name: e.target.value
+                  })} 
+                  placeholder="Your name" 
+                  required 
+                  disabled={isSubmitting}
+                  className="bg-background/50 border-border/50 focus:border-gold transition-colors" 
+                />
               </div>
 
               <div>
                 <label htmlFor="email" className="text-sm font-semibold text-foreground mb-2 block">
                   Email
                 </label>
-                <Input id="email" type="email" value={formData.email} onChange={e => setFormData({
-                ...formData,
-                email: e.target.value
-              })} placeholder="your.email@example.com" required className="bg-background/50 border-border/50 focus:border-gold transition-colors" />
+                <Input 
+                  id="email" 
+                  type="email" 
+                  value={formData.email} 
+                  onChange={e => setFormData({
+                    ...formData,
+                    email: e.target.value
+                  })} 
+                  placeholder="your.email@example.com" 
+                  required 
+                  disabled={isSubmitting}
+                  className="bg-background/50 border-border/50 focus:border-gold transition-colors" 
+                />
               </div>
 
               <div>
                 <label htmlFor="message" className="text-sm font-semibold text-foreground mb-2 block">
                   Message
                 </label>
-                <Textarea id="message" value={formData.message} onChange={e => setFormData({
-                ...formData,
-                message: e.target.value
-              })} placeholder="Tell me about your project..." rows={6} required className="bg-background/50 border-border/50 focus:border-gold transition-colors resize-none" />
+                <Textarea 
+                  id="message" 
+                  value={formData.message} 
+                  onChange={e => setFormData({
+                    ...formData,
+                    message: e.target.value
+                  })} 
+                  placeholder="Tell me about your project..." 
+                  rows={6} 
+                  required 
+                  disabled={isSubmitting}
+                  className="bg-background/50 border-border/50 focus:border-gold transition-colors resize-none" 
+                />
               </div>
 
-              <Button type="submit" size="lg" className="w-full bg-gradient-to-r from-gold to-gold-dark hover:shadow-[0_0_40px_hsl(45_100%_55%/0.5)] transition-all duration-300 text-background font-semibold">
-                Send Message
-                <Send className="ml-2 h-5 w-5" />
+              <Button 
+                type="submit" 
+                size="lg" 
+                disabled={isSubmitting}
+                className="w-full bg-gradient-to-r from-gold to-gold-dark hover:shadow-[0_0_40px_hsl(45_100%_55%/0.5)] transition-all duration-300 text-background font-semibold"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    Send Message
+                    <Send className="ml-2 h-5 w-5" />
+                  </>
+                )}
               </Button>
             </form>
           </Card>
@@ -105,14 +206,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                    <a className="text-muted-foreground hover:text-gold transition-colors" href="mailto:\u200Bcontactmarkmaged@gmail.com">
-                      
-                      
-                      
-                      ​contactmarkmaged@gmail.com 
-                     
-                     
-                     
+                    <a className="text-muted-foreground hover:text-gold transition-colors" href="mailto:contactmarkmaged@gmail.com">
+                      contactmarkmaged@gmail.com
                     </a>
                   </div>
                 </div>
@@ -125,8 +220,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground mb-1">Phone</h3>
-                    <a className="text-muted-foreground hover:text-gold transition-colors" href="tel:\u200B+201025698625">
-                      ​+201025698625
+                    <a className="text-muted-foreground hover:text-gold transition-colors" href="tel:+201025698625">
+                      +201025698625
                     </a>
                   </div>
                 </div>
