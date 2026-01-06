@@ -30,6 +30,14 @@ import new77 from "@/assets/new-77.jpeg";
 import new78 from "@/assets/new-78.png";
 import new79 from "@/assets/new-79.jpeg";
 
+// Render images
+import render27 from "@/assets/render-27.png";
+import render28 from "@/assets/render-28.png";
+import render36 from "@/assets/render-36.png";
+import render39 from "@/assets/render-39.png";
+import render40 from "@/assets/render-40.png";
+import render41 from "@/assets/render-41.png";
+
 // Import gallery images
 import frontFace from "@/assets/front-face.jpg";
 import desertRed3 from "@/assets/desert-red3.png";
@@ -60,7 +68,8 @@ const allImages = [
   gallery1, gallery2, gallery3, gallery4, gallery5,
   coastal1, coastal2, coastal3,
   new52, new53, new54, new55, new56, new57, new58, new59, new60, new61,
-  new63, new64, new65, new66, new67, new68, new69, new70, new71, new72, new73, new74, new75, new76, new77, new78, new79
+  new63, new64, new65, new66, new67, new68, new69, new70, new71, new72, new73, new74, new75, new76, new77, new78, new79,
+  render27, render28, render36, render39, render40, render41
 ];
 
 // Video files from Cloud storage
