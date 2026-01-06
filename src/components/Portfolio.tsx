@@ -68,17 +68,17 @@ import coastal1 from "@/assets/coastal-1.jpg";
 import coastal2 from "@/assets/coastal-2.jpg";
 import coastal3 from "@/assets/coastal-3.jpg";
 
-// All gallery images - new62 first, rest at end
+// All gallery images - newest 12 first
 const allImages = [
+  render27, render28, render36, render39, render40, render41,
+  postGroup, instaGrid, postStudio1, postStudio2, postStudio3, postStudio4,
   new62,
   frontFace, desertRed3, desertRed2, desertBlack2,
   frontViewNoFaceBlack, frontViewNoFaceRed, frontViewRed4, frontViewBlack4,
   gallery1, gallery2, gallery3, gallery4, gallery5,
   coastal1, coastal2, coastal3,
   new52, new53, new54, new55, new56, new57, new58, new59, new60, new61,
-  new63, new64, new65, new66, new67, new68, new69, new70, new71, new72, new73, new74, new75, new76, new77, new78, new79,
-  render27, render28, render36, render39, render40, render41,
-  postGroup, instaGrid, postStudio1, postStudio2, postStudio3, postStudio4
+  new63, new64, new65, new66, new67, new68, new69, new70, new71, new72, new73, new74, new75, new76, new77, new78, new79
 ];
 
 // Video files from Cloud storage
