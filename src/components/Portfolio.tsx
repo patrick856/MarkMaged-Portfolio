@@ -1,4 +1,5 @@
-import { useState } from "react";
+import OptimizedImage from "@/components/OptimizedImage";
+import OptimizedVideo from "@/components/OptimizedVideo";
 
 // New uploaded images
 import new52 from "@/assets/new-52.png";
@@ -92,8 +93,6 @@ const videos = [
 ];
 
 const Portfolio = () => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-
   return (
     <section id="portfolio" className="py-24 px-6 relative overflow-hidden">
       {/* Background effects */}
@@ -117,15 +116,14 @@ const Portfolio = () => {
           {allImages.map((image, index) => (
             <div
               key={index}
-              className="group relative aspect-[3/4] overflow-hidden rounded-2xl cinematic-border hover-lift"
-              style={{ animationDelay: `${index * 100}ms` }}
+              className="group relative overflow-hidden rounded-2xl cinematic-border hover-lift"
+              style={{ animationDelay: `${index * 50}ms` }}
             >
-              <img
+              <OptimizedImage
                 src={image}
                 alt={`Gallery work ${index + 1}`}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                className="transition-transform duration-700 group-hover:scale-110"
+                aspectRatio="aspect-[3/4]"
               />
               {/* Subtle hover overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -144,14 +142,11 @@ const Portfolio = () => {
             {videos.map((video, index) => (
               <div
                 key={index}
-                className="group relative aspect-[9/16] overflow-hidden rounded-2xl cinematic-border hover-lift"
+                className="group relative overflow-hidden rounded-2xl cinematic-border hover-lift"
               >
-                <video
+                <OptimizedVideo
                   src={video}
-                  controls
-                  className="w-full h-full object-cover"
-                  preload="auto"
-                  playsInline
+                  aspectRatio="aspect-[9/16]"
                 />
                 {/* Hover glow effect */}
                 <div className="absolute inset-0 border-2 border-gold/0 group-hover:border-gold/50 transition-colors duration-300 rounded-2xl pointer-events-none" />
